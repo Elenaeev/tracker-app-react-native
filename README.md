@@ -1,56 +1,82 @@
-# Welcome to your Expo app 👋
+# Calorie & Nutrition Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile application for tracking daily calorie intake, macronutrients, meals, and weight progress. The app includes local food databases, food search, barcode scanning, and nutrition tracking.
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+![home](screenshots/home.jpg)
+![entry](screenshots/entry.jpg)
+![details](screenshots/details.jpg)
+![progress](screenshots/progress.jpg)
+
+## Tech Stack
+
+- React Native
+- Expo
+- JavaScript
+- Expo Router
+- React Context API
+- SQLite (expo-sqlite)
+- React Native SVG
+
+## Data Sources
+
+### Open Food Facts
+
+The application uses a filtered version of the Open Food Facts dataset. The original CSV dataset was filtered and converted into SQLite for local use.
+
+- Source: [Open Food Facts](https://world.openfoodfacts.org/)
+- License: [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+### USDA FoodData Central
+
+The application also uses food composition data from USDA FoodData Central, stored in a separate SQLite database.
+
+- Source: [USDA FoodData Central](https://fdc.nal.usda.gov/)
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Elenaeev/tracker-app-react-native.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd tracker-app-react-native
+   ```
+
+3. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+4. Start the Expo development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+5. Run the application on a compatible device or emulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```text
+   src/
+   ├── api/          # API client and endpoints
+   ├── app/          # Screens and navigation
+   ├── components/   # Reusable UI components
+   ├── context/      # React Context providers
+   ├── database/     # SQLite initialization and food search
+   ├── repositories/ # Data access layer
+   ├── utils/        # Calculations and helpers
+   └── constants/    # Theme and app constants
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+   assets/
+   ├── databases/    # USDA and Open Food Facts SQLite databases
+   ├── fonts/
+   └── images/
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
